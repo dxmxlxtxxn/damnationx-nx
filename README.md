@@ -1,4 +1,9 @@
 <p align="center">
+  <img src="docs/switch/photo.jpg" alt="Diablo cover art" width="420"><br>
+  <sub>Diablo is a trademark of Blizzard Entertainment. Cover art shown for identification only.</sub>
+</p>
+
+<p align="center">
   <b>DamnationX NX: Diablo 1 / Hellfire for Nintendo Switch, with DamnationX's companions and Survivors Mode.</b><br>
   A native Switch homebrew build of <a href="https://github.com/trygentic/damnationx">DamnationX</a>, which is based on
   <a href="https://github.com/diasurgical/devilutionX">DevilutionX</a>. No emulator.
@@ -6,7 +11,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Nintendo%20Switch-E60012?style=for-the-badge&logo=nintendoswitch&logoColor=white" alt="Nintendo Switch">
-  <img src="https://img.shields.io/badge/status-in%20development-orange?style=for-the-badge" alt="Status: in development">
+  <img src="https://img.shields.io/badge/status-v0.1.0-green?style=for-the-badge" alt="Status: v0.1.0">
   <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-Sustainable%20Use-blue?style=for-the-badge" alt="License: Sustainable Use License"></a>
 </p>
 
@@ -40,15 +45,16 @@ with the classic art.
 
 | Stage | Status |
 |---|---|
-| Switch target (devkitA64 + libnx, SDL2) | ✅ Inherited from DevilutionX |
-| Automatic build of the `.nro` (GitHub Actions) | ✅ Set up |
-| Builds cleanly with DamnationX's new code | ⏳ Testing |
-| Diablo campaign on a real Switch | ⏳ Testing |
-| Companions (built-in AI) | ⏳ Testing |
-| Survivors Mode | ⏳ Testing |
+| Switch build (devkitA64 + libnx, SDL2) with DamnationX's code | ✅ Builds (two small Switch fixes) |
+| Automatic build on every push (GitHub Actions) | ✅ Working |
+| Runs on a real Switch | ✅ Working |
+| Survivors Mode | ✅ Working |
+| Companions from Ogden (built-in AI) | ⏳ Testing |
 | Hellfire | ⏳ Testing |
-| Installable NSP (icon on the HOME menu) | ⏳ Pending |
-| 3D mode, HD art, D2R imports, online lobby | ❌ Not available on Switch |
+| Installable NSP (icon on the HOME menu) | ✅ Packed with your own keys (see below) |
+| HD art (needs WebGPU / Dawn on the Switch) | 🔬 Researching for a later version |
+| 3D mode (proprietary Toxoid engine, not in the source) | ❌ Not possible |
+| D2R imports, online lobby | ❌ Not available on Switch |
 
 ## Installing
 
@@ -66,19 +72,28 @@ with the classic art.
 
 | File | What it is |
 |---|---|
-| `damnationx-nx-x.y.z-switch.zip` | The SD card layout, ready to copy: `switch/devilutionx/devilutionx.nro`, plus the license. |
-| `damnationx-nx-x.y.z.nro` | The same game as a single file. |
+| `damnationx-nx-x.y.z.nsp` | **The game to install on the Switch**, with its own icon on the HOME menu. |
+| `damnationx-nx-x.y.z-switch.zip` | The Homebrew Menu version: `switch/devilutionx/devilutionx.nro`, plus the license. |
+| `damnationx-nx-x.y.z.nro` | The same Homebrew Menu version as a single file. |
 
-### Steps
+Both versions use the same folder on the SD card, `/switch/devilutionx/`, for the game data, saves and settings.
 
-1. Download the latest [release](https://github.com/dxmxlxtxxn/damnationx-nx/releases/latest).
-2. Unzip `damnationx-nx-x.y.z-switch.zip` to the root of the SD card. The game ends up in `/switch/devilutionx/`.
-3. Copy your `DIABDAT.MPQ` (and the Hellfire `.mpq` files, if you have them) to `/switch/devilutionx/`.
-4. **Hold R while you open any installed game** to get to the Homebrew Menu, then open *DamnationX NX*.
+### Steps (NSP, recommended)
+
+1. Download `damnationx-nx-x.y.z.nsp` from the latest [release](https://github.com/dxmxlxtxxn/damnationx-nx/releases/latest).
+2. Install it with your usual NSP installer (for example DBI or Tinfoil).
+3. Copy your `DIABDAT.MPQ` (and the Hellfire `.mpq` files, if you have them) to `/switch/devilutionx/` on the SD card.
+4. Open *DamnationX NX* from the HOME menu.
+
+### Steps (Homebrew Menu)
+
+1. Unzip `damnationx-nx-x.y.z-switch.zip` to the root of the SD card.
+2. Copy your `DIABDAT.MPQ` (and the Hellfire `.mpq` files) to `/switch/devilutionx/`.
+3. **Hold R while you open any installed game** to get to the Homebrew Menu, then open *DamnationX NX*.
 
 > [!WARNING]
-> Do not launch it from the Album: homebrew started from there gets very little memory and the touch keyboard does not
-> work.
+> Do not launch the `.nro` from the Album: homebrew started from there gets very little memory and the touch keyboard
+> does not work.
 
 Saves and settings are kept in `/switch/devilutionx/`. If you already play DevilutionX in that folder, back up your
 saves first.
@@ -122,6 +137,20 @@ To build it yourself (Linux, or WSL on Windows):
    cmake --build build -j $(getconf _NPROCESSORS_ONLN)
    ```
 4. The game is `build/devilutionx.nro`. Test it on a Switch or in an emulator.
+
+### Packing the NSP
+
+The NSP is encrypted with **your own console's keys** (`prod.keys`, dumped from your Switch with Lockpick_RCM). They are
+never committed or uploaded: CI only builds the inputs, and you pack them on your PC.
+
+1. Get the inputs CI built: `git clone -b nsp-inputs https://github.com/dxmxlxtxxn/damnationx-nx nsp-inputs`
+2. Get [hacBrewPack](https://github.com/The-4n/hacBrewPack/releases) (v3.05).
+3. Pack:
+   ```bash
+   python3 Packaging/switch/nsp/make_nsp.py --inputs nsp-inputs --keys prod.keys --hacbrewpack path/to/hacbrewpack
+   ```
+
+The NSP's title ID is `01DA4A7100000000`.
 
 ## Privacy
 
