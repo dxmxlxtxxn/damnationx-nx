@@ -84,6 +84,16 @@
 
 namespace devilution {
 
+#ifdef __SWITCH__
+namespace {
+// libnx has no flock. Only one copy of the game runs on a Switch, so the shared Survivors ledger lock always succeeds.
+int flock(int /*fd*/, int /*operation*/)
+{
+	return 0;
+}
+} // namespace
+#endif
+
 #define PASSWORD_SPAWN_SINGLE "adslhfb1"
 #define PASSWORD_SPAWN_MULTI "lshbkfg1"
 #define PASSWORD_SINGLE "xrgyrkj1"
