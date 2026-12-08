@@ -51,7 +51,7 @@ with the classic art.
 | Survivors Mode | ✅ Working |
 | Companions from Ogden (built-in AI) | ⏳ Testing |
 | Hellfire | ⏳ Testing |
-| Installable NSP (icon on the HOME menu) | ✅ Packed with your own keys (see below) |
+| Installable NSP (icon on the HOME menu) | ⏳ Built by CI, packed with your own keys (see below); release NSP pending a test on hardware |
 | HD art (needs WebGPU / Dawn on the Switch) | 🔬 Researching for a later version |
 | 3D mode (proprietary Toxoid engine, not in the source) | ❌ Not possible |
 | D2R imports, online lobby | ❌ Not available on Switch |
@@ -72,13 +72,13 @@ with the classic art.
 
 | File | What it is |
 |---|---|
-| `damnationx-nx-x.y.z.nsp` | **The game to install on the Switch**, with its own icon on the HOME menu. |
+| `damnationx-nx-x.y.z.nsp` | The game to install on the Switch, with its own icon on the HOME menu. *Coming in a later release; v0.1.0 ships the `.nro`.* |
 | `damnationx-nx-x.y.z-switch.zip` | The Homebrew Menu version: `switch/devilutionx/devilutionx.nro`, plus the license. |
 | `damnationx-nx-x.y.z.nro` | The same Homebrew Menu version as a single file. |
 
 Both versions use the same folder on the SD card, `/switch/devilutionx/`, for the game data, saves and settings.
 
-### Steps (NSP, recommended)
+### Steps (NSP)
 
 1. Download `damnationx-nx-x.y.z.nsp` from the latest [release](https://github.com/dxmxlxtxxn/damnationx-nx/releases/latest).
 2. Install it with your usual NSP installer (for example DBI or Tinfoil).
