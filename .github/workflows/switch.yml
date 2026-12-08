@@ -34,7 +34,7 @@ jobs:
           -DDEVILUTIONX_RELEASE_COMMIT=$(git rev-parse --short HEAD)
 
       - name: Build
-        run: cmake --build build -j "$(nproc)"
+        run: cmake --build build -j "$(nproc)" -- -k
 
       - name: Package
         run: |

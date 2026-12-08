@@ -389,7 +389,7 @@ PieceGeometry ClassifyPiece(const std::byte *dungeonCels, const MICROS &micros, 
 		if (!levelCelBlock.hasValue()) continue;
 		const uint_fast8_t rows = FrameOpaqueRows(dungeonCels, levelCelBlock);
 		if (rows == 0) continue;
-		heightPx = std::max(heightPx, static_cast<int>(DunFrameHeight) * (block >> 1) + static_cast<int>(rows));
+		heightPx = std::max(heightPx, static_cast<int>(DunFrameHeight) * static_cast<int>(block >> 1) + static_cast<int>(rows));
 	}
 	result.heightPx = static_cast<uint8_t>(std::min(heightPx, 255));
 	return result;
