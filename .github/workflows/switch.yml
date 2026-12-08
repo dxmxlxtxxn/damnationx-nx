@@ -58,6 +58,8 @@ jobs:
           cp -r build/assets nsp-inputs/romfs
           "$T/nacptool" --create "DamnationX NX" "Unofficial port of DamnationX / DevilutionX" "${VERSION}" nsp-inputs/control/control.nacp
           echo "${VERSION} $(git rev-parse HEAD)" > nsp-inputs/VERSION
+          mkdir -p nsp-inputs/dist
+          cp out/damnationx-nx-*.nro damnationx-nx-*-switch.zip nsp-inputs/dist/
           ls -laR nsp-inputs | head -40
 
       - name: Publish NSP inputs to the nsp-inputs branch
