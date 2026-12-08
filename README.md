@@ -1,99 +1,146 @@
-# DamnationX
+<p align="center">
+  <b>DamnationX NX: Diablo 1 / Hellfire for Nintendo Switch, with DamnationX's companions and Survivors Mode.</b><br>
+  A native Switch homebrew build of <a href="https://github.com/trygentic/damnationx">DamnationX</a>, which is based on
+  <a href="https://github.com/diasurgical/devilutionX">DevilutionX</a>. No emulator.
+</p>
 
-DamnationX is a build of [DevilutionX](https://github.com/diasurgical/devilutionX) with optional HD art, a native 3D runtime, an online lobby and sound packs imported from your own copy of Diablo II or Diablo II: Resurrected.
+<p align="center">
+  <img src="https://img.shields.io/badge/Nintendo%20Switch-E60012?style=for-the-badge&logo=nintendoswitch&logoColor=white" alt="Nintendo Switch">
+  <img src="https://img.shields.io/badge/status-in%20development-orange?style=for-the-badge" alt="Status: in development">
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-Sustainable%20Use-blue?style=for-the-badge" alt="License: Sustainable Use License"></a>
+</p>
 
-Install the desktop game with the [Unrest launcher](https://www.unrest.ai/download), or play the browser build at [damnationx.net](https://damnationx.net). You must supply your own Diablo game data.
+---
 
-## Beta 13
+> [!IMPORTANT]
+> **This is an unofficial port.** It is not made, endorsed or supported by the DamnationX (trygentic) or DevilutionX
+> (diasurgical) teams, nor by Blizzard Entertainment. Please report problems with this Switch build here, not to them.
 
-[Beta 13](https://github.com/trygentic/damnationx/releases/tag/v1.6.0-beta.13) lets you hire companions. Talk to Ogden in the tavern to hire a Warrior, Rogue or Sorcerer, up to two at a time. They follow you into the dungeon, fight, drink potions when hurt, and take orders with Ctrl+click. In multiplayer the host runs everyone's companions. Companion AI is set to Awaken by default: with the Awaken app installed from Unrest (a separate beta, under its own license, see [trygentic/awaken](https://github.com/trygentic/awaken)), Awaken drives the companions. Without it, or with the setting on Built-in, the game's built-in behaviour does.
+> [!IMPORTANT]
+> **This repository does not and never will contain game data.** You need your own copy of Diablo
+> (`DIABDAT.MPQ`, from GOG, Battle.net or the original CD).
 
-From this release the desktop game starts from the Unrest launcher. The DamnationX launcher and the game check for a short-lived file that Unrest writes when you press Play there. Started any other way, they show a message with a link to the Unrest download and quit. The browser build is not affected.
+## Contents
 
-The desktop HD view now draws the 3D hero, and Survivors Mode has fixes from playtests. The release notes list the rest.
+[What it is](#what-it-is) · [Status](#status) · [Installing](#installing) · [Controls](#controls) ·
+[Building from source](#building-from-source) · [Privacy](#privacy) · [Credits](#credits) · [License](#license)
 
-The native game supports 3D, Classic and HD 2D rendering. Its Toxoid engine ships as compiled code with a license notice. This repository contains the game core and launcher; it does not contain the proprietary engine implementation.
+## What it is
 
-The browser download uses a separate C++ WASM/WebGPU renderer. It supports local HD packs and D2R sound imports, but it does not run the native engine. The hosted site also offers a 3D mode, a browser build of the native engine that can convert D2R art from a locally selected install. Android remains on beta 7.
+DamnationX NX is DamnationX built for the Nintendo Switch with devkitPro (devkitA64 + libnx) and SDL2, the same way
+DevilutionX's official Switch build is made. DevilutionX is a source port of Diablo, so the game runs natively on the
+Switch's ARM cores, at full speed, with Joy-Con and touch controls.
 
-## Install the desktop game
+On top of DevilutionX, DamnationX adds companions you hire from Ogden in the tavern (Warrior, Rogue or Sorcerer, up to
+two), Survivors Mode and other gameplay changes. Its 3D renderer, HD art packs, Diablo II: Resurrected imports and
+online lobby need WebGPU, a proprietary engine or desktop tools, so they are **not** part of the Switch build: it plays
+with the classic art.
 
-1. Download Unrest from [unrest.ai/download](https://www.unrest.ai/download) and install it. You need Unrest 0.1.5 or later.
-2. Open Unrest, accept its terms, and install DamnationX from the list of games.
-3. Press Play in Unrest. The DamnationX launcher opens. Select your Diablo data folder, import any optional art or sound packs, then press Play.
+## Status
 
-Unrest keeps the game up to date. An update downloads only the parts of the files that changed.
+| Stage | Status |
+|---|---|
+| Switch target (devkitA64 + libnx, SDL2) | ✅ Inherited from DevilutionX |
+| Automatic build of the `.nro` (GitHub Actions) | ✅ Set up |
+| Builds cleanly with DamnationX's new code | ⏳ Testing |
+| Diablo campaign on a real Switch | ⏳ Testing |
+| Companions (built-in AI) | ⏳ Testing |
+| Survivors Mode | ⏳ Testing |
+| Hellfire | ⏳ Testing |
+| Installable NSP (icon on the HOME menu) | ⏳ Pending |
+| 3D mode, HD art, D2R imports, online lobby | ❌ Not available on Switch |
 
-| Platform | Requirements |
-| --- | --- |
-| Windows | 64-bit Windows 10 or later; Direct3D 12 or Vulkan GPU and driver |
-| Linux x64 | Ubuntu 24.04 or compatible; glibc 2.39 or later; X11 or Wayland; Vulkan driver |
-| Linux ARM64 | The same Linux requirements on 64-bit ARM hardware |
-| macOS | Apple Silicon; macOS 26.2 or later |
+## Installing
 
-The archives attached to a GitHub release are the files Unrest installs. Extracted by hand they will not start without Unrest.
+### What you need
 
-The game sends usage statistics under the Unrest terms you accepted in the launcher. [docs/privacy.md](docs/privacy.md) lists what is sent.
+- A **Nintendo Switch running Atmosphère** (custom firmware).
+- **`DIABDAT.MPQ`** from your own copy of Diablo:
+  - [GOG.com](https://www.gog.com/game/diablo) or Battle.net: in the installed game's folder.
+    The DevilutionX wiki explains how to
+    [extract it from the GOG installer](https://github.com/diasurgical/devilutionX/wiki/Extracting-MPQs-from-the-GoG-installer).
+  - Original CD: copy it from the disc.
+  - For Hellfire, also the `hellfire.mpq`, `hfmonk.mpq`, `hfmusic.mpq` and `hfvoice.mpq` files.
 
-Native ray tracing starts disabled. You can enable it on supported GPUs, select a hero model, or switch to Classic or HD 2D. Singleplayer pauses while the pause menu is open; multiplayer continues running.
+### Release files
 
-## Supply your Diablo data
+| File | What it is |
+|---|---|
+| `damnationx-nx-x.y.z-switch.zip` | The SD card layout, ready to copy: `switch/devilutionx/devilutionx.nro`, plus the license. |
+| `damnationx-nx-x.y.z.nro` | The same game as a single file. |
 
-The downloads do not include Diablo's art, music or sounds. Choose the folder containing `DIABDAT.MPQ` from a copy you own:
+### Steps
 
-- [GOG.com](https://www.gog.com/game/diablo) or Battle.net: find it in the installed game folder. The DevilutionX wiki also explains how to [extract the GOG installer](https://github.com/diasurgical/devilutionX/wiki/Extracting-MPQs-from-the-GoG-installer).
-- Original CD: copy the file from the disc.
-- Shareware: `SPAWN.MPQ` lets you play the shareware part of Diablo.
+1. Download the latest [release](https://github.com/dxmxlxtxxn/damnationx-nx/releases/latest).
+2. Unzip `damnationx-nx-x.y.z-switch.zip` to the root of the SD card. The game ends up in `/switch/devilutionx/`.
+3. Copy your `DIABDAT.MPQ` (and the Hellfire `.mpq` files, if you have them) to `/switch/devilutionx/`.
+4. **Hold R while you open any installed game** to get to the Homebrew Menu, then open *DamnationX NX*.
 
-Your saves and settings are kept outside the installed game, so updates leave them alone.
+> [!WARNING]
+> Do not launch it from the Album: homebrew started from there gets very little memory and the touch keyboard does not
+> work.
 
-## Optional art pack
+Saves and settings are kept in `/switch/devilutionx/`. If you already play DevilutionX in that folder, back up your
+saves first.
 
-HD art is optional. The HD art pack is a benefit for Patreon members; it is distributed separately and is not attached to GitHub releases or installed by Unrest. A compatible combined pack contains HD art, 3D props and character models. If you already have it, import the single archive; the game selects the installed models automatically. You can play with classic art without an HD pack.
+## Controls
 
-In the desktop launcher, open Asset library, choose Import ZIP under HD art pack, and select the archive. Existing packs can be selected with Use folder. If installing by hand, preserve the archive's `hd/` folder structure.
+| Button | Action |
+|---|---|
+| Left stick / D-pad | Move |
+| A | Attack, talk, pick up/place items in the inventory, OK in menus |
+| B | Select spell, back in menus |
+| X | Pick up items, open chests and doors, use item in the inventory |
+| Y | Cast spell |
+| L / R | Health / mana potion from the belt |
+| ZL / ZR | Character sheet / inventory |
+| Left stick click | Automap |
+| Start + Select | Game menu |
+| Select + A/B/X/Y | Spell hotkeys |
+| Right stick | Move the automap or the mouse pointer |
+| Right stick click | Left click (Select + right stick click: right click) |
+| Select + ZL / ZR | Quest log / spell book |
 
-The pack uses the existing WebP export, with PNG files where that export retains them. The archive includes the notices for its 3D content. It contains no D2R assets.
+Touch: one finger moves the pointer and taps to click; tap with a second finger held down to right-click.
 
-## Import Diablo II: Resurrected art
+## Building from source
 
-Use Import installed D2R in the desktop launcher and select your owned D2R installation from Battle.net or Steam. Converted models, environments, interface art and portal fields remain on your computer.
+Every push is built by GitHub Actions ([.github/workflows/switch.yml](.github/workflows/switch.yml)) in devkitPro's
+`devkita64` container. The `.nro` is attached to each run, and pushing a `vX.Y.Z` tag drafts a release with it.
 
-The desktop packages include the native importer and converter, so imports need no Python, CMake or compiler. The launcher finds Steam installs through Steam's library folders, and a Battle.net install can be selected directly. A failed or cancelled import keeps the previous playable assets and the completed conversion work for a retry.
+To build it yourself (Linux, or WSL on Windows):
 
-D2R art is optional and independent of the HD pack. In a browser, only the 3D mode on damnationx.net can run this conversion.
+1. Install devkitPro: <https://devkitpro.org/wiki/Getting_Started>
+2. Install the Switch packages and `smpq`:
+   ```bash
+   sudo dkp-pacman -S --needed - < Packaging/switch/packages.txt
+   sudo apt install smpq
+   ```
+3. Build:
+   ```bash
+   cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=/opt/devkitpro/cmake/Switch.cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_ASSETS_MPQ=ON
+   cmake --build build -j $(getconf _NPROCESSORS_ONLN)
+   ```
+4. The game is `build/devilutionx.nro`. Test it on a Switch or in an emulator.
 
-## Play in a browser
+## Privacy
 
-At [damnationx.net](https://damnationx.net), choose your game files and press Play. Use Chrome or Edge with WebGPU enabled.
+See [PRIVACY.md](PRIVACY.md). In short: nothing is sent unless you say yes when the game asks about usage statistics.
 
-To host the browser download yourself:
+## Credits
 
-1. Extract `DamnationX-1.6.0-beta.9-web.zip`.
-2. Serve its folder over HTTP on localhost, or HTTPS on another host. Opening `index.html` directly from disk does not work.
-3. Open the page in Chrome or Edge and select your own game data.
+- **[DamnationX](https://github.com/trygentic/damnationx)** by trygentic: the game this port builds.
+- **[DevilutionX](https://github.com/diasurgical/devilutionX)** by diasurgical and its contributors: the source port
+  DamnationX is based on, including its Switch support.
+- **[devkitPro](https://devkitpro.org/)**: devkitA64, libnx and the Switch libraries.
 
-For a local server:
-
-```sh
-cd DamnationX-1.6.0-beta.9-web
-python3 -m http.server 8000
-```
-
-Open `http://localhost:8000`. A web server must serve `.wasm` files as `application/wasm`. A copy you host yourself supports singleplayer; use the hosted site or desktop game for the configured online lobby.
-
-## Diablo II sound packs
-
-The desktop launcher imports both Classic and Remastered sound packs from an owned D2R installation. Select the imported pack under Sounds. The browser can import sounds from a locally selected game folder; use Chrome or Edge for D2R imports. Conversion runs locally and does not upload game files.
-
-## Build the public game core
-
-See [docs/building.md](docs/building.md). Native C++ WebGPU builds use `-DUSE_SDL3=ON -DDEVILUTIONX_WEBGPU=ON`; their first configure downloads and builds Dawn. The browser build has its own instructions. Building this repository produces the public C++ client and launcher, not the proprietary native runtime.
-
-## Report a problem
-
-Open an issue with your operating system, the Unrest and DamnationX versions, selected art and sound options, steps to reproduce, and the error text or launcher activity log. For targeting problems, include the rendering mode and whether D2R or HD art is enabled.
+The upstream DamnationX README is kept in [docs/UPSTREAM_README.md](docs/UPSTREAM_README.md).
 
 ## License
 
-DamnationX is based on DevilutionX and is distributed free for non-commercial use under the [Sustainable Use License](LICENSE.md). Individual art files and bundled libraries retain their own notices. Diablo and Diablo II: Resurrected are Blizzard Entertainment trademarks. This project is not affiliated with or endorsed by Blizzard Entertainment.
+DamnationX is distributed under the [Sustainable Use License](LICENSE.md), and so is this port: **free, for
+non-commercial use only**. Do not sell it or bundle it with anything sold. This copy is modified from the original; see
+[NOTICE.md](NOTICE.md). Bundled libraries and art keep their own notices.
+
+Diablo and Hellfire are trademarks of Blizzard Entertainment. Nintendo Switch is a trademark of Nintendo. This project
+is not affiliated with or endorsed by either.

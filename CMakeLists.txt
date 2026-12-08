@@ -719,8 +719,8 @@ endif()
 
 if(NINTENDO_SWITCH)
   nx_generate_nacp (${BIN_TARGET}.nacp
-    NAME    "DevilutionX"
-    AUTHOR  "Devilution Team"
+    NAME    "DamnationX NX"
+    AUTHOR  "Unofficial Switch port of DamnationX / DevilutionX"
     VERSION "${PROJECT_VERSION}"
   )
 
