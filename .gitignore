@@ -499,3 +499,8 @@ uwp-project/Assets/ui_art
 
 # Default output folder of the release scripts
 /release-artifacts/
+
+# Console keys: never commit
+*.keys
+prod.keys
+title.keys

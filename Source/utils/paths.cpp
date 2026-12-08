@@ -31,6 +31,10 @@
 #include "utils/sdl2_to_1_2_backports.h"
 #endif
 
+#ifdef __SWITCH__
+#include <sys/stat.h>
+#endif
+
 namespace devilution {
 
 namespace paths {
@@ -47,6 +51,18 @@ void AddTrailingSlash(std::string &path)
 	if (!path.empty() && path.back() != DirectorySeparator)
 		path += DirectorySeparator;
 }
+
+#ifdef __SWITCH__
+const char *SwitchDataPath()
+{
+	static const char *const Path = []() {
+		mkdir("sdmc:/switch", 0777);
+		mkdir("sdmc:/switch/devilutionx", 0777);
+		return "sdmc:/switch/devilutionx/";
+	}();
+	return Path;
+}
+#endif
 
 [[maybe_unused]] std::string FromSDL(char *s)
 {
@@ -78,6 +94,10 @@ std::string GetSdlBasePath()
 	std::string result;
 #if defined(__DJGPP__)
 	// In DOS, use an empty base path.
+#elif defined(__SWITCH__)
+	// The same folder whether the game runs as an .nro from the Homebrew Menu or as an installed NSP
+	// (which has no argv[0] to find it from): DIABDAT.MPQ, saves and settings all live here.
+	result = SwitchDataPath();
 #elif defined(USE_SDL3)
 	const char *s = SDL_GetBasePath();
 	if (s == nullptr) {
@@ -111,6 +131,8 @@ const std::string &PrefPath()
 		prefPath = FromSDL(IOSGetPrefPath());
 #elif defined(NXDK)
 		prefPath = NxdkGetPrefPath();
+#elif defined(__SWITCH__)
+		prefPath = SwitchDataPath();
 #else
 		prefPath = FromSDL(SDL_GetPrefPath("diasurgical", "devilution"));
 #if defined(__EMSCRIPTEN__) && defined(USE_SDL3)
@@ -135,6 +157,8 @@ const std::string &ConfigPath()
 		configPath = FromSDL(IOSGetPrefPath());
 #elif defined(NXDK)
 		configPath = NxdkGetPrefPath();
+#elif defined(__SWITCH__)
+		configPath = SwitchDataPath();
 #else
 		configPath = FromSDL(SDL_GetPrefPath("diasurgical", "devilution"));
 #if !defined(__amigaos__) && !defined(__DJGPP__)
